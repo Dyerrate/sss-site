@@ -1,8 +1,19 @@
 // src/components/BackgroundLogo.tsx
 "use client"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
+
+/**
+ * Pages built on the studio system (see components/studio/StudioPage.tsx) draw
+ * their own backdrop, so the ambient logo sits those out. Add a page's path
+ * here when it moves over.
+ */
+const STUDIO_PAGES = new Set(["/", "/products", "/about"])
 
 export default function BackgroundLogo() {
+  const pathname = usePathname()
+  if (STUDIO_PAGES.has(pathname)) return null
+
   return (
     <div
       aria-hidden

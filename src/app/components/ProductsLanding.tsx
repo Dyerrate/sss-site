@@ -1,124 +1,194 @@
 "use client"
 
-import FadeInOnce from "@/app/components/FadeInOnce"
-import TransitionLink from "@/app/components/TransitionLink"
 import Image from "next/image"
+import TransitionLink from "@/app/components/TransitionLink"
+import ConnectzPlanet from "@/app/components/studio/ConnectzPlanet"
+import { ArrowRight } from "@/app/components/studio/icons"
+import LayerLabel from "@/app/components/studio/LayerLabel"
+import PokerFigure from "@/app/components/studio/PokerFigure"
+import { armReveals } from "@/app/components/studio/reveal"
+import { useAnimeScope } from "@/app/components/studio/useAnimeScope"
+import "@/app/components/studio/projects.css"
 
-const products = [
+const POKER_SPECS = [
+  { label: "Platform", value: "Apple Vision Pro" },
+  { label: "Status", value: "Coming soon" },
+  { label: "Format", value: "Spatial tabletop poker" },
+]
+
+const POKER_BUILT_FOR = ["Quick hands", "Cinematic lighting", "Satisfying interactions"]
+
+const CONNECTZ_SPECS = [
+  { label: "Platform", value: "iPhone" },
+  { label: "Status", value: "Coming soon" },
+  { label: "Requires", value: "iCloud sign-in" },
+]
+
+const CONNECTZ_FEATURES = [
   {
-    href: "/product",
-    label: "Explore Poker Legends",
-    eyebrow: "Apple Vision Pro",
-    title: "Poker Legends",
-    description:
-      "A premium tabletop casino experience designed exclusively for Vision Pro — polished, spatial, and built for cinematic poker nights.",
-    gradient: "from-amber-400 via-orange-400 to-red-400",
-    divider: "from-amber-400 via-orange-400 to-red-400",
-    badge: "Coming Soon",
-    badgeColor: "bg-amber-400/15 text-amber-300 border-amber-400/20",
-    logo: null,
+    title: "Meet travelers",
+    body: "Discover people exploring the same destinations. Spontaneous connections — no algorithm, no feed, just real moments.",
   },
   {
-    href: "/products/connectz",
-    label: "Learn about Connectz",
-    eyebrow: "iOS",
-    title: "Connectz",
-    description:
-      "Meet fellow travelers, explore together, and stay connected privately — everything stored in CloudKit, never on a server.",
-    gradient: "from-sky-300 via-blue-400 to-[#264E9B]",
-    divider: "from-sky-300 via-blue-500 to-[#264E9B]",
-    badge: "Coming Soon",
-    badgeColor: "bg-[#47B5DD]/15 text-[#99D6EA] border-[#47B5DD]/20",
-    logo: "/brand/connectz-logo.svg",
+    title: "Explore together",
+    body: "Share itineraries, tips, and meetup points with your travel connections — all within the app, all on your terms.",
+  },
+  {
+    title: "Private by design",
+    body: "No profile harvesting, no trackers. Everything you share lives in CloudKit — private, encrypted, and on your device.",
   },
 ]
 
-export default function ProductsLanding() {
+function Specs({ rows }: { rows: { label: string; value: string }[] }) {
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-16 sm:py-24">
-      <div className="w-full max-w-5xl">
-        <FadeInOnce amount={0.2} duration={0.9}>
-          <div className="text-center mb-12 sm:mb-16">
-            <p className="text-neutral-400 text-xs sm:text-sm uppercase tracking-wider mb-3">
-              Sub Spatial Studio
-            </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
-              Our{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400">
-                Products
-              </span>
-            </h1>
-            <div className="w-20 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 mx-auto rounded-full" />
-          </div>
-        </FadeInOnce>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {products.map((product, i) => (
-            <FadeInOnce key={product.title} delay={i * 0.15} duration={0.9} amount={0.2}>
-              <div className="rounded-[var(--glass-radius)] border border-[var(--glass-stroke-outer)] shadow-[var(--glass-shadow)] bg-[var(--glass-tint)] backdrop-blur-[var(--glass-backdrop-blur)] backdrop-saturate-[140%] backdrop-brightness-[115%] p-8 sm:p-10 flex flex-col h-full group hover:border-white/20 transition-colors duration-300">
-
-                {/* Logo / icon area */}
-                <div className="mb-6">
-                  {product.logo ? (
-                    <Image
-                      src={product.logo}
-                      alt={`${product.title} logo`}
-                      width={72}
-                      height={72}
-                      className="w-16 h-16 sm:w-18 sm:h-18"
-                    />
-                  ) : (
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/20 to-red-400/10 border border-white/10 flex items-center justify-center">
-                      <svg
-                        aria-hidden
-                        className="w-7 h-7 text-amber-400"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={1.6}
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                        <path d="M2 17l10 5 10-5" />
-                        <path d="M2 12l10 5 10-5" />
-                      </svg>
-                    </div>
-                  )}
-                </div>
-
-                {/* Badge + eyebrow */}
-                <div className="flex items-center gap-2 mb-3">
-                  <span className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full border ${product.badgeColor}`}>
-                    {product.badge}
-                  </span>
-                  <span className="text-neutral-500 text-xs uppercase tracking-wider">
-                    {product.eyebrow}
-                  </span>
-                </div>
-
-                <h2 className={`text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r ${product.gradient} mb-1`}>
-                  {product.title}
-                </h2>
-                <div className={`w-12 h-0.5 bg-gradient-to-r ${product.divider} mb-4 rounded-full`} />
-
-                <p className="text-neutral-300 text-sm sm:text-base leading-relaxed flex-1 mb-8">
-                  {product.description}
-                </p>
-
-                <TransitionLink
-                  href={product.href}
-                  aria-label={product.label}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/5 border border-white/15 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-white/25 active:scale-[0.98] transition w-full sm:w-auto"
-                >
-                  {product.label}
-                  <svg aria-hidden className="w-4 h-4 opacity-60" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 18l6-6-6-6" />
-                  </svg>
-                </TransitionLink>
-              </div>
-            </FadeInOnce>
-          ))}
+    <dl className="sss-spec" data-reveal>
+      {rows.map(({ label, value }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
         </div>
-      </div>
-    </section>
+      ))}
+    </dl>
+  )
+}
+
+/**
+ * The two product sheets on the Products page (layer 02, opened up). Each one
+ * pairs the product's animated figure with everything known about it so far.
+ * The page head and the contact block around them are added in products/page.tsx.
+ */
+export default function ProductsLanding() {
+  const root = useAnimeScope<HTMLDivElement>((scope, sheets) => {
+    armReveals(sheets, scope.matches.reduce)
+  })
+
+  return (
+    <div ref={root}>
+      <section id="poker-legends" className="sss-sheet" aria-labelledby="sss-sheet-poker">
+        <div className="sss-wrap">
+          <div data-reveal-group>
+            <LayerLabel z="2.25" layer={2} name="Poker Legends" />
+          </div>
+
+          <div className="sss-sheet__grid">
+            <figure className="sss-proj__fig" data-reveal-group>
+              <div className="sss-proj__stage" data-reveal>
+                <PokerFigure />
+              </div>
+              <figcaption className="sss-cap" data-reveal>
+                <b>Fig. 1</b>
+                <span>A hand, dealt in mid-air.</span>
+              </figcaption>
+            </figure>
+
+            <div data-reveal-group>
+              <p className="sss-proj__meta" data-reveal>
+                <span className="sss-chip">Coming soon</span>
+                <span>Apple Vision Pro</span>
+              </p>
+              <h2 id="sss-sheet-poker" className="sss-sheet__name" data-reveal>
+                Poker Legends
+              </h2>
+              <p className="sss-proj__desc" data-reveal>
+                A premium tabletop casino experience designed exclusively for Vision Pro. A polished, spatial take on
+                classic poker nights.
+              </p>
+
+              <Specs rows={POKER_SPECS} />
+
+              <div className="sss-sheet__block" data-reveal>
+                <h3 className="sss-sheet__kicker">Built for</h3>
+                <ul className="sss-tags">
+                  {POKER_BUILT_FOR.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="sss-sheet__note" data-reveal>
+                Product details are being finalized. This page will expand with gameplay, features and release info.
+              </p>
+
+              <details className="sss-legal" data-reveal>
+                <summary>Entertainment purposes only</summary>
+                <p>
+                  Poker Legends is a social casino game for entertainment purposes only. This app does not offer real
+                  money gambling or an opportunity to win real money or prizes. Practice or success at social gaming
+                  does not imply future success at real money gambling.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="connectz"
+        className="sss-sheet sss-sheet--flip sss-proj--connectz"
+        aria-labelledby="sss-sheet-connectz"
+      >
+        <div className="sss-wrap">
+          <div data-reveal-group>
+            <LayerLabel z="2.50" layer={2} name="Connectz" />
+          </div>
+
+          <div className="sss-sheet__grid">
+            <figure className="sss-proj__fig" data-reveal-group>
+              <div className="sss-proj__stage sss-proj__stage--round" data-reveal>
+                <ConnectzPlanet />
+                <Image
+                  src="/brand/connectz-logo.svg"
+                  alt="Connectz app icon"
+                  width={72}
+                  height={72}
+                  className="sss-proj__badge"
+                />
+              </div>
+              <figcaption className="sss-cap" data-reveal>
+                <b>Fig. 2</b>
+                <span>Travelers finding each other, all the way round.</span>
+              </figcaption>
+            </figure>
+
+            <div data-reveal-group>
+              <p className="sss-proj__meta" data-reveal>
+                <span className="sss-chip">Coming soon</span>
+                <span>iPhone</span>
+              </p>
+              <h2 id="sss-sheet-connectz" className="sss-sheet__name" data-reveal>
+                Connectz
+              </h2>
+              <p className="sss-proj__desc" data-reveal>
+                Meet fellow travelers, explore together and stay connected, with zero data tracking and everything
+                stored privately in CloudKit.
+              </p>
+
+              <Specs rows={CONNECTZ_SPECS} />
+
+              <ol className="sss-feats" data-reveal>
+                {CONNECTZ_FEATURES.map(({ title, body }) => (
+                  <li key={title}>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="sss-sheet__links" data-reveal>
+                <TransitionLink className="sss-link" href="/products/connectz">
+                  Open the Connectz page
+                  <ArrowRight />
+                </TransitionLink>
+                <TransitionLink className="sss-sheet__minor" href="/products/connectz/privacypolicy">
+                  Privacy policy
+                </TransitionLink>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }

@@ -1,11 +1,5 @@
-import IntroLogoSection from "@/app/components/IntroLogoSection"
-import LaunchSection from "@/app/components/LaunchSection"
+import Landing from "@/app/components/landing/Landing"
 
 export default function Page() {
-  return (
-    <>
-      <IntroLogoSection />
-      <LaunchSection />
-    </>
-  )
+  return <Landing />
 }

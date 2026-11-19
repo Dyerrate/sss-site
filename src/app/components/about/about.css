@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Sub Spatial Studio: About page
+
+   Layer 03, opened up. Tokens, type and the shared parts (labels, captions,
+   reveals) come from studio/studio.css. This file lays out the four sections
+   of the page and styles its one figure.
+   ========================================================================== */
+
+/* The page has four sections in a row, so they sit a little closer than the
+   landing page's layers do. */
+.sss-about {
+  padding-block: clamp(72px, 10vw, 150px);
+}
+.sss-about header {
+  margin-bottom: clamp(26px, 3.6vw, 48px);
+}
+.sss-about__prose {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+.sss-about__sub {
+  margin-top: clamp(12px, 1.6vw, 20px);
+  font: 400 clamp(1.375rem, 2.2vw, 1.75rem) / 1.15 var(--font-display);
+}
+
+/* ── Who: engineer by day, creator by night ──────────────────────────────── */
+
+.sss-about__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+.sss-about__fig {
+  min-width: 0;
+}
+.sss-about__fig .sss-cap {
+  justify-content: center;
+}
+
+/* Fig. 1: a day as a circle, cut by the surface line. */
+.sss-day svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.sss-day__line {
+  stroke: rgb(var(--bone-rgb) / 0.55);
+  /* The left end of the line, in the drawing's own units: it draws out from there. */
+  transform-origin: 14px 220px;
+}
+.sss-day__arc {
+  fill: none;
+  stroke: rgb(var(--bone-rgb) / 0.75);
+  stroke-width: 1.5;
+}
+.sss-day__arc--night {
+  stroke: var(--ember);
+}
+/* The path the body follows. Never drawn. */
+.sss-day__orbit {
+  fill: none;
+  stroke: none;
+}
+.sss-day__hour {
+  stroke: rgb(var(--bone-rgb) / 0.32);
+}
+.sss-day__hour--night {
+  stroke: rgb(var(--ember-rgb) / 0.6);
+}
+.sss-day__when {
+  font: 500 10px var(--font-annot);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--dust);
+}
+.sss-day__who {
+  font: 400 30px var(--font-display);
+  text-anchor: middle;
+  fill: var(--bone);
+}
+.sss-day__when--night,
+.sss-day__who--night {
+  fill: var(--ember);
+}
+.sss-day__body {
+  fill: var(--bone);
+  filter: drop-shadow(0 0 8px rgb(var(--bone-rgb) / 0.7));
+}
+.sss-day__body--night {
+  fill: var(--ember);
+  filter: drop-shadow(0 0 10px rgb(var(--ember-rgb) / 0.95));
+}
+
+/* ── Vision: three principles ────────────────────────────────────────────── */
+
+.sss-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 44px);
+  margin-top: clamp(44px, 6vw, 84px);
+  counter-reset: principle;
+}
+.sss-principles li {
+  padding-top: 20px;
+  border-top: 1px solid var(--hair-strong);
+  counter-increment: principle;
+}
+.sss-principles li::before {
+  content: counter(principle, decimal-leading-zero);
+  display: block;
+  margin-bottom: 16px;
+  font: 500 0.6875rem/1 var(--font-annot);
+  letter-spacing: 0.14em;
+  color: var(--ember);
+}
+.sss-principles h3,
+.sss-stances h3 {
+  margin-bottom: 10px;
+  font: 400 clamp(1.375rem, 2.3vw, 1.875rem) / 1.15 var(--font-display);
+}
+.sss-principles p,
+.sss-stances p {
+  color: var(--ash);
+}
+
+/* ── Why spatial: two stances and the tools ──────────────────────────────── */
+
+.sss-stances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: clamp(44px, 6vw, 84px);
+}
+.sss-stances article {
+  padding-top: 20px;
+  border-top: 1px solid var(--hair-strong);
+}
+.sss-stances p {
+  max-width: 32rem;
+}
+
+.sss-tools {
+  margin-top: clamp(44px, 6vw, 84px);
+}
+.sss-tools__kicker {
+  margin-bottom: 14px;
+  font: 500 0.6875rem/1 var(--font-annot);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dust);
+}
+.sss-tools li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px 32px;
+  padding-block: clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--hair);
+  transition: padding-left 0.5s var(--ease-out);
+}
+.sss-tools li:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.sss-tools__name {
+  font: 400 clamp(1.75rem, 3.6vw, 3rem) / 1.05 var(--font-display);
+  transition: color 0.3s;
+}
+.sss-tools__use {
+  color: var(--ash);
+}
+.sss-tools li:hover {
+  padding-left: 12px;
+}
+.sss-tools li:hover .sss-tools__name {
+  color: var(--ember);
+}
+
+/* ── The developer ───────────────────────────────────────────────────────── */
+
+.sss-dev {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+/* The portrait is cut to a circle and ringed in ember, set off by a gap. */
+.sss-dev__photo {
+  width: clamp(132px, 20vw, 240px);
+  aspect-ratio: 1;
+  margin: 8px;
+  border-radius: 50%;
+  overflow: hidden;
+  outline: 1px solid rgb(var(--ember-rgb) / 0.65);
+  outline-offset: 7px;
+  background: #e9e9e9;
+}
+.sss-dev__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+.sss-dev h2 {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  text-wrap: balance;
+}
+.sss-dev__body {
+  max-width: 40rem;
+  margin-top: clamp(16px, 2vw, 24px);
+}
+
+@media (max-width: 899px) {
+  .sss-about__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sss-day svg {
+    max-width: 400px;
+  }
+}
+@media (max-width: 767px) {
+  .sss-principles,
+  .sss-stances {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sss-tools li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sss-dev {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}

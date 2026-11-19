@@ -1,0 +1,632 @@
+/* ==========================================================================
+   Sub Spatial Studio: the shared design system
+
+   Three pages are built on this: the landing page, Products and About. They
+   share one idea, that the site is a section cut through space and every page
+   sits somewhere beneath the surface, and one set of parts: these tokens, the
+   type, the annotations, the depth gauge and the contact block.
+
+   Everything is scoped under .sss (see StudioPage.tsx), so pages that do not
+   use it are untouched. Motion lives in the components (anime.js). The
+   stylesheets only set resting states, plus the hidden states motion starts from.
+   ========================================================================== */
+
+/* ── Tokens ──────────────────────────────────────────────────────────────── */
+
+.sss {
+  /* Colour: warm black, bone white, and the ember of the mark. */
+  --void: #070605;
+  --ink: #14100d;
+  --bone: #f2ede6;
+  --ash: #b0a79d;
+  --dust: #8c847b;
+  --ember: #fe5430;
+  --ember-hot: #ff9a78;
+  --bone-rgb: 242 237 230;
+  --ember-rgb: 254 84 48;
+  --hair: rgb(var(--bone-rgb) / 0.12);
+  --hair-strong: rgb(var(--bone-rgb) / 0.28);
+
+  /* Type: the brand face for display, Geist to read, Geist Mono to annotate. */
+  --font-display: "Asimovian", "Eurostile", "Arial Narrow", sans-serif;
+  --font-body: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-annot: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Layout. --gutter is the left margin; it widens on desktop for the gauge. */
+  --pad: clamp(20px, 5vw, 72px);
+  --gutter: var(--pad);
+  --max: 1240px;
+  --nav-h: var(--site-nav-h, 55px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  /* Slide up underneath the site nav so the hero runs behind its glass. */
+  margin-top: calc(var(--nav-h) * -1);
+  /* The deeper you go, the closer you get to the ember. */
+  background: linear-gradient(180deg, var(--void) 0%, var(--void) 34%, #0b0806 66%, #150a06 100%);
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Until SiteNav reports its real height, assume the height it has at each breakpoint. */
+@media (min-width: 640px) {
+  .sss {
+    --nav-h: var(--site-nav-h, 72px);
+  }
+}
+@media (min-width: 768px) {
+  .sss {
+    --nav-h: var(--site-nav-h, 88px);
+  }
+}
+@media (min-width: 1024px) {
+  .sss {
+    --gutter: 128px;
+  }
+}
+
+.sss ::selection {
+  background: var(--ember);
+  color: #0b0908;
+}
+
+.sss :focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.sss-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Shared pieces ───────────────────────────────────────────────────────── */
+
+.sss-wrap {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) + var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--gutter) var(--pad);
+}
+
+.sss-sec {
+  position: relative;
+  padding-block: clamp(96px, 13vw, 190px);
+  scroll-margin-top: calc(var(--nav-h) - 24px);
+}
+
+/* The annotation above each section: depth, layer, name. */
+.sss-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: clamp(26px, 3.4vw, 44px);
+  font: 500 0.6875rem/1 var(--font-annot);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dust);
+}
+.sss-label__z {
+  color: var(--ember);
+  font-variant-numeric: tabular-nums;
+}
+.sss-label__bar {
+  width: 44px;
+  height: 1px;
+  background: var(--hair-strong);
+}
+.sss-label__name {
+  color: var(--ash);
+}
+
+.sss-head {
+  margin-bottom: clamp(48px, 7vw, 104px);
+}
+
+.sss-title {
+  font: 400 clamp(2.5rem, 6.6vw, 5.75rem) / 1.02 var(--font-display);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+/* Lines slide up out of a clip. Give the clip room for ascenders and descenders. */
+.sss-title [data-line] {
+  display: block;
+}
+.sss-title > span[style*="overflow"] {
+  display: block;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+.sss-lede {
+  max-width: 34rem;
+  margin-top: clamp(18px, 2.2vw, 28px);
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--ash);
+}
+
+/* A section heading one step down from .sss-title, for pages with several of them. */
+.sss-title--md {
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.06;
+}
+
+/* Running text, and the larger statement a section can open with. */
+.sss-body {
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  color: var(--ash);
+}
+.sss-statement {
+  max-width: 24em;
+  font-size: clamp(1.3125rem, 2.5vw, 2.125rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.sss-statement em {
+  font-style: italic;
+  color: var(--ember);
+}
+
+/* Figure captions, in the voice of a drawing set. */
+.sss-cap {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+  font: 400 0.6875rem/1.55 var(--font-annot);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dust);
+}
+.sss-cap b {
+  flex: none;
+  font-weight: 500;
+  color: var(--ember);
+}
+
+.sss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 500 0.9375rem/1 var(--font-body);
+  white-space: nowrap;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.sss-btn svg {
+  transition: transform 0.4s var(--ease-out);
+}
+.sss-btn--solid {
+  background: var(--ember);
+  color: #100b09;
+}
+.sss-btn--solid:hover {
+  background: var(--ember-hot);
+}
+.sss-btn--solid:hover svg {
+  transform: translateY(3px);
+}
+.sss-btn--ghost {
+  border-color: var(--hair-strong);
+  color: var(--bone);
+}
+.sss-btn--ghost:hover {
+  border-color: var(--bone);
+  background: rgb(var(--bone-rgb) / 0.06);
+}
+
+.sss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hair-strong);
+  font-weight: 500;
+  color: var(--bone);
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+.sss-link svg {
+  transition: transform 0.4s var(--ease-out);
+}
+.sss-link:hover {
+  border-color: var(--accent, var(--ember));
+}
+.sss-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* A clip box around one glyph, so the glyph can slide up into view. The
+   padding (cancelled by the margin) keeps overshoots and strokes unclipped. */
+.sss-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.035em;
+  margin: -0.08em -0.035em;
+  vertical-align: baseline;
+}
+.sss-ch {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Content that enters with motion is hidden only while its section's script is
+   live ([data-armed], set by useAnimeScope). No script, no hiding. */
+[data-armed] [data-reveal],
+[data-armed] [data-lines] {
+  opacity: 0;
+}
+
+/* Content that is on screen at first paint, and animates in ([data-intro-root],
+   used by the landing hero and by PageHead). Its hidden state has to apply
+   before any script runs, otherwise the finished state would flash first.
+     data-intro="fade" / "rise"   starts transparent
+     data-intro="draw"            a line that starts at zero width
+     .sss-ch                      a glyph that starts below its clip */
+[data-intro-root] :is([data-intro="fade"], [data-intro="rise"]) {
+  opacity: 0;
+}
+[data-intro-root] [data-intro="draw"] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+[data-intro-root] .sss-ch {
+  transform: translateY(125%);
+}
+/* If the script never takes over, bring it all in anyway after a few seconds. */
+@keyframes sss-show {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-intro-root]:not([data-armed]) :is([data-intro], .sss-ch) {
+  animation: sss-show 0.9s var(--ease-out) 4s both;
+}
+
+/* ── Page head (Products, About) ─────────────────────────────────────────── */
+
+/* These pages open beneath the surface: the section line runs across the top,
+   just under the nav, and the glow falls away below it. */
+.sss-phead {
+  position: relative;
+  overflow: hidden;
+  padding-block: calc(var(--nav-h) + clamp(84px, 13vw, 170px)) clamp(40px, 6vw, 80px);
+  scroll-margin-top: 0;
+}
+.sss-phead__line {
+  position: absolute;
+  inset: calc(var(--nav-h) + 20px) 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--bone-rgb) / 0.55) 5%,
+    rgb(var(--bone-rgb) / 0.55) 95%,
+    transparent
+  );
+}
+.sss-phead__glow {
+  position: absolute;
+  inset: calc(var(--nav-h) + 21px) 0 auto;
+  height: min(70vh, 560px);
+  pointer-events: none;
+  background:
+    radial-gradient(60% 100% at 80% 0%, rgb(var(--ember-rgb) / 0.24), transparent 70%),
+    linear-gradient(rgb(var(--ember-rgb) / 0.08), transparent 50%);
+}
+.sss-phead .sss-wrap {
+  position: relative;
+}
+
+/* "Surface" is the way back up: a link home, then where this page sits. */
+.sss-phead__crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-bottom: clamp(18px, 2.6vw, 32px);
+  font: 500 0.6875rem/1 var(--font-annot);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dust);
+}
+.sss-phead__crumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  color: var(--ash);
+  transition: color 0.3s;
+}
+.sss-phead__crumb a svg {
+  transition: transform 0.4s var(--ease-out);
+}
+.sss-phead__crumb a:hover {
+  color: var(--bone);
+}
+.sss-phead__crumb a:hover svg {
+  transform: translateY(-3px);
+}
+.sss-phead__z {
+  color: var(--ember);
+}
+
+.sss-phead__row {
+  /* Sized so the title and the numeral behind it clear each other on a phone. */
+  --title: clamp(2.75rem, 13.5vw, 9.5rem);
+  position: relative;
+}
+.sss-phead__title {
+  position: relative;
+  z-index: 1;
+  font: 400 var(--title) / 1.3 var(--font-display);
+  white-space: nowrap;
+  /* Pull the line box in to the letters; it is kept whole so the clip clears descenders. */
+  margin-block: -0.22em -0.2em;
+}
+.sss-phead__title .sss-mask {
+  padding-block: 0;
+  margin-block: 0;
+  vertical-align: top;
+}
+/* The layer number, in the ember outline SUB takes on beneath the surface. It
+   sits behind the title and shares its baseline (0.1em above the row's edge). */
+.sss-phead__num {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--title) * 0.1);
+  font: 400 clamp(5.5rem, 25vw, 21rem) / 0.7 var(--font-display);
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.009em) var(--ember);
+  filter: drop-shadow(0 0 0.045em rgb(var(--ember-rgb) / 0.55));
+  user-select: none;
+  pointer-events: none;
+}
+.sss-phead__lede {
+  position: relative;
+  z-index: 1;
+  max-width: 36rem;
+  margin-top: clamp(22px, 3vw, 40px);
+}
+
+/* ── The depth gauge ─────────────────────────────────────────────────────── */
+
+.sss-gauge {
+  position: fixed;
+  top: 50%;
+  /* Everything in the gauge has to fit inside the 128px desktop gutter. */
+  left: 22px;
+  z-index: 20;
+  display: none;
+  translate: 0 -50%;
+  opacity: 0;
+  /* Hidden means hidden from the keyboard too, once the fade has finished. */
+  visibility: hidden;
+  transition:
+    opacity 0.6s,
+    visibility 0s 0.6s;
+}
+.sss-gauge[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s;
+}
+@media (min-width: 1024px) {
+  .sss-gauge {
+    display: block;
+  }
+}
+.sss-gauge__z {
+  display: block;
+  margin-bottom: 14px;
+  font: 500 0.625rem/1 var(--font-annot);
+  letter-spacing: 0.12em;
+  color: var(--ember);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sss-gauge__rail {
+  position: relative;
+}
+/* The rail itself, running through the middle of the first and last ticks. */
+.sss-gauge__rail::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 0;
+  width: 1px;
+  background: var(--hair);
+}
+.sss-gauge__dot {
+  position: absolute;
+  top: 19px;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 12px rgb(var(--ember-rgb) / 0.9);
+}
+.sss-gauge__list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px; /* TICK_GAP in DepthGauge.tsx */
+  font: 500 0.5625rem/1 var(--font-annot);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dust);
+  transition: color 0.3s;
+}
+.sss-gauge__tick {
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  transition:
+    width 0.5s var(--ease-out),
+    background-color 0.3s;
+}
+.sss-gauge__name {
+  opacity: 0;
+  translate: -6px 0;
+  transition:
+    opacity 0.3s,
+    translate 0.5s var(--ease-out);
+}
+.sss-gauge__list a:hover,
+.sss-gauge__list a[aria-current] {
+  color: var(--bone);
+}
+.sss-gauge__list a:hover .sss-gauge__name,
+.sss-gauge__list a:focus-visible .sss-gauge__name,
+.sss-gauge__list a[aria-current] .sss-gauge__name {
+  opacity: 1;
+  translate: 0;
+}
+.sss-gauge__list a[aria-current] .sss-gauge__tick {
+  width: 18px;
+  background: var(--ember);
+}
+
+/* Below desktop the gauge is just a line down the edge that fills as you sink. */
+.sss-sounding {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: 2px;
+  pointer-events: none;
+}
+.sss-sounding span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(transparent, var(--ember));
+  transform: scaleY(0);
+  transform-origin: top;
+}
+@media (min-width: 1024px) {
+  .sss-sounding {
+    display: none;
+  }
+}
+
+/* ── Layer 04: signal ────────────────────────────────────────────────────── */
+
+.sss-signal {
+  overflow: hidden;
+  padding-bottom: clamp(200px, 30vw, 420px);
+  /* The floor: nothing below this but the footer. */
+  border-bottom: 1px solid rgb(var(--ember-rgb) / 0.5);
+}
+/* Rings and core share an origin at the middle of the section's bottom edge. */
+.sss-signal__field {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  pointer-events: none;
+}
+.sss-signal__ring,
+.sss-signal__core {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.sss-signal__ring {
+  width: min(1700px, 210vw);
+  aspect-ratio: 2.5 / 1;
+  border: 1px solid rgb(var(--ember-rgb) / 0.6);
+  opacity: 0;
+}
+.sss-signal__core {
+  width: min(1200px, 150vw);
+  aspect-ratio: 2.3 / 1;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--ember-rgb) / 0.62),
+    rgb(var(--ember-rgb) / 0.2) 46%,
+    transparent 74%
+  );
+}
+
+.sss-signal .sss-head {
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+.sss-mail {
+  /* Width of the address in em, so it stays on one line at any size. */
+  --word-em: 11.95;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.16em;
+  font: 400 min(4.5rem, calc((100vw - var(--gutter) - var(--pad)) / var(--word-em))) / 1.2 var(--font-display);
+  white-space: nowrap;
+  color: var(--bone);
+}
+.sss-mail::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--ember);
+  transform: scaleX(0.12);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out);
+}
+.sss-mail:hover::after,
+.sss-mail:focus-visible::after {
+  transform: scaleX(1);
+}
+.sss-mail [data-char] {
+  display: inline-block;
+}
+
+.sss-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.sss-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  font: 500 0.75rem/1 var(--font-annot);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+  transition: color 0.3s;
+}
+.sss-social a svg {
+  transition: transform 0.4s var(--ease-out);
+}
+.sss-social a:hover {
+  color: var(--bone);
+}
+.sss-social a:hover svg {
+  transform: translate(2px, -2px);
+}

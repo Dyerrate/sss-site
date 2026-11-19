@@ -1,0 +1,609 @@
+/* ==========================================================================
+   Sub Spatial Studio: landing page
+
+   The hero is the surface, seen from above. Scrolling tilts it edge-on, and
+   every section after that sits one layer further beneath it. Shared parts
+   (tokens, annotations, gauge, contact block) live in studio/studio.css, and
+   the product rows in studio/projects.css.
+   ========================================================================== */
+
+/* ── Layer 00: the surface (hero) ────────────────────────────────────────── */
+
+.sss-hero {
+  /* How far the visitor scrolls while the stage stays pinned. */
+  --pin: 85svh;
+  position: relative;
+  height: calc(100svh + var(--pin));
+}
+
+.sss-hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  /* minmax(0, 1fr): the column is the stage's width and no wider, whatever sits in it. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(8px, 0.8fr) auto minmax(8px, 1fr) auto;
+  padding-block: calc(var(--nav-h) + clamp(10px, 2.2svh, 26px)) clamp(18px, 3.4svh, 36px);
+  overflow: hidden;
+  /* Lets everything inside size itself from the stage (cqw), not the window. */
+  container-type: inline-size;
+}
+
+.sss-hero__mesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* What lies under the section line lights up as the visitor goes below it. */
+.sss-hero__glow {
+  position: absolute;
+  inset: var(--rule-y, 46%) 0 auto;
+  height: 64%;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(64% 100% at 26% 0%, rgb(var(--ember-rgb) / 0.26), transparent 70%),
+    linear-gradient(rgb(var(--ember-rgb) / 0.08), transparent 50%);
+}
+
+.sss-hero__top,
+.sss-lockup,
+.sss-hero__bottom {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) + var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--gutter) var(--pad);
+}
+
+.sss-hero__top {
+  grid-row: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sss-annot {
+  display: flex;
+  gap: 12px;
+  font: 500 0.6875rem/1.3 var(--font-annot);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dust);
+  white-space: nowrap;
+}
+.sss-annot__key {
+  color: var(--ember);
+}
+/* Two labels in one spot; the descent cross-fades between them. */
+.sss-swap {
+  display: inline-grid;
+}
+.sss-swap > * {
+  grid-area: 1 / 1;
+}
+.sss-swap__b {
+  opacity: 0;
+}
+.sss-coord b {
+  display: inline-block;
+  min-width: 5ch;
+  font-weight: 500;
+  color: var(--ash);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The lockup: SPATIAL stands on the section line, SUB ends up hanging beneath it. */
+.sss-lockup {
+  /* Width of SUBSPATIAL in em, measured from the font. Lets CSS fit the word to the stage. */
+  --word-em: 5.5;
+  --fs: min(
+    calc((100cqw - var(--gutter) - var(--pad)) / var(--word-em)),
+    calc((100svh - var(--nav-h) - 300px) / 1.74),
+    calc(var(--max) / var(--word-em))
+  );
+  --gap: calc(var(--fs) * 0.085);
+  /* Asimovian's cap height is 0.7em, so this is exactly one cap below the line. */
+  --drop: calc(var(--fs) * 0.7 + var(--gap) * 2 + 1px);
+  grid-row: 3;
+}
+
+.sss-lockup__tag {
+  margin: 0 -0.5em calc(var(--gap) * 0.9) 0;
+  text-align: right;
+  font: 500 clamp(0.625rem, 0.5rem + 0.55cqw, 0.875rem) / 1 var(--font-annot);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.sss-word {
+  /* line-height 0.7 makes the line box exactly the cap box for this font. */
+  font: 400 var(--fs) / 0.7 var(--font-display);
+  white-space: nowrap;
+  color: var(--bone);
+}
+.sss-word__line {
+  display: block;
+}
+.sss-word__sub {
+  --glow: 0;
+  display: inline-block;
+  filter: drop-shadow(0 0 0.075em rgb(var(--ember-rgb) / calc(var(--glow) * 0.6)));
+}
+/* --sink runs 0 to 1 per letter: it drops below the line and turns from solid
+   bone to an ember outline, the way the mark is drawn. */
+.sss-sink {
+  --sink: 0;
+  display: inline-block;
+  transform: translateY(calc(var(--sink) * var(--drop)));
+}
+.sss-word__sub .sss-ch {
+  --k: clamp(0, var(--sink), 1);
+  color: color-mix(in srgb, var(--bone) calc((1 - var(--k)) * 100%), transparent);
+  -webkit-text-stroke: max(1px, 0.011em) color-mix(in srgb, var(--ember) calc(var(--k) * 100%), transparent);
+}
+
+/* The section line A-A'. It spans the whole stage, not just the lockup. */
+.sss-rule {
+  --side: max(0px, (100cqw - var(--max) - var(--gutter) - var(--pad)) / 2);
+  --edge: clamp(12px, 1.6cqw, 26px);
+  position: relative;
+  height: 1px;
+  margin-top: var(--gap);
+}
+.sss-rule__line {
+  position: absolute;
+  top: 0;
+  left: calc((var(--side) + var(--gutter)) * -1);
+  width: 100cqw;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--bone-rgb) / 0.55) 5%,
+    rgb(var(--bone-rgb) / 0.55) 95%,
+    transparent
+  );
+  transform-origin: left center;
+}
+.sss-rule__mark {
+  position: absolute;
+  top: 0;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgb(var(--ember-rgb) / 0.75);
+  border-radius: 50%;
+  background: var(--void);
+  font: 500 0.625rem/1 var(--font-annot);
+  color: var(--ember);
+}
+.sss-rule__mark--a {
+  left: calc((var(--side) + var(--gutter)) * -1 + var(--edge));
+}
+.sss-rule__mark--b {
+  right: calc((var(--side) + var(--pad)) * -1 + var(--edge));
+}
+/* Space kept free under the line for SUB to drop into. */
+.sss-lockup__under {
+  height: calc(var(--fs) * 0.7 + var(--gap));
+}
+
+.sss-hero__bottom {
+  grid-row: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.sss-hero__lede {
+  max-width: 31rem;
+  margin-bottom: clamp(16px, 2.6svh, 24px);
+  font-size: clamp(1rem, 0.85rem + 0.5cqw, 1.25rem);
+  line-height: 1.5;
+  color: var(--ash);
+}
+.sss-hero__lede strong {
+  font-weight: 500;
+  color: var(--bone);
+}
+.sss-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sss-cue__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 0.6875rem/1 var(--font-annot);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dust);
+  white-space: nowrap;
+}
+.sss-cue__track {
+  position: relative;
+  width: 1px;
+  height: 52px;
+  overflow: hidden;
+  background: var(--hair);
+}
+.sss-cue__drop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  background: var(--ember);
+  transform: translateY(-100%);
+}
+
+/* The hero's first-paint hidden states come from the shared [data-intro] rules in studio.css. */
+
+@media (max-width: 767px) {
+  /* Two annotations have to share one narrow row. */
+  .sss-hero__top {
+    gap: 10px;
+  }
+  .sss-annot {
+    gap: 8px;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+  }
+  .sss-coord b {
+    min-width: 0;
+  }
+  .sss-hero__bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sss-cue {
+    display: none;
+  }
+  .sss-hero__actions .sss-btn {
+    flex: 1 1 auto;
+  }
+  .sss-rule__mark {
+    width: 20px;
+    height: 20px;
+    font-size: 0.5625rem;
+  }
+  .sss-rule {
+    --edge: 6px;
+  }
+}
+/* On the narrowest phones there is no room for the live coordinates. */
+@media (max-width: 359px) {
+  .sss-coord {
+    display: none;
+  }
+}
+
+/* No pinned descent when motion is reduced, or when the window is too short to
+   hold it. The lockup is simply shown resolved, with SUB already under the line.
+   Keep these two queries in step with MEDIA in useAnimeScope.ts. */
+@media (prefers-reduced-motion: reduce), (max-height: 559px) {
+  .sss-hero {
+    height: auto;
+  }
+  .sss-hero__stage {
+    position: relative;
+    height: auto;
+    min-height: max(100svh, 600px);
+  }
+  .sss-sink {
+    --sink: 1;
+  }
+  .sss-word__sub {
+    --glow: 1;
+  }
+  .sss-hero__glow {
+    opacity: 1;
+  }
+  .sss-cue {
+    display: none;
+  }
+  .sss-lockup {
+    --fs: min(calc((100cqw - var(--gutter) - var(--pad)) / var(--word-em)), calc(var(--max) / var(--word-em)), 9rem);
+  }
+}
+
+/* ── Layer 01: definition ────────────────────────────────────────────────── */
+
+/* The headword runs the full width; the senses and the mark sit side by side under it. */
+.sss-def__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.sss-def__word {
+  /* Width of sub·spa·tial in em, so the word always fits the page. */
+  --word-em: 5.2;
+  font: 400 min(9.5rem, calc((100vw - var(--gutter) - var(--pad)) / var(--word-em))) / 1.3 var(--font-display);
+  white-space: nowrap;
+  margin-block: -0.22em -0.2em;
+}
+/* The full line box is the clip here, since lowercase needs its ascenders and descenders. */
+.sss-def__word .sss-mask {
+  padding-block: 0;
+  margin-block: 0;
+  vertical-align: top;
+}
+.sss-def__dot {
+  color: var(--ember);
+}
+.sss-def[data-armed] .sss-ch {
+  transform: translateY(125%);
+}
+
+.sss-def__pron {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  margin-top: 18px;
+  font: 400 0.9375rem/1.4 var(--font-annot);
+  color: var(--ash);
+}
+.sss-def__pron em {
+  font-family: var(--font-body);
+  color: var(--dust);
+}
+
+.sss-def__list {
+  counter-reset: sense;
+}
+.sss-def__list li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  padding-block: clamp(18px, 2.2vw, 26px);
+  border-top: 1px solid var(--hair);
+  counter-increment: sense;
+}
+.sss-def__list li:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.sss-def__list li::before {
+  content: counter(sense);
+  font: 500 0.8125rem/2 var(--font-annot);
+  color: var(--ember);
+}
+.sss-def__sense {
+  font-size: clamp(1.1875rem, 2vw, 1.6875rem);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.sss-def__gloss {
+  margin-top: 6px;
+  font-style: italic;
+  color: var(--ash);
+}
+
+.sss-def__fig {
+  min-width: 0;
+}
+.sss-mark {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 500 / 534;
+  margin-inline: auto;
+  perspective: 1100px;
+}
+.sss-mark__glow {
+  position: absolute;
+  inset: 4% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--ember-rgb) / 0.42), transparent);
+  filter: blur(34px);
+}
+.sss-mark__tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.sss-mark__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The outline floats in front of the fill, so the two separate when the mark tilts. */
+/* Scaled back by the same amount perspective enlarges it (46 / 1100), so the
+   outline lines up with the fill exactly until the mark is tilted. */
+.sss-mark__layer--front {
+  transform: translateZ(46px) scale(0.9582);
+}
+.sss-mark__fill {
+  fill: var(--ember);
+}
+.sss-mark__line {
+  fill: none;
+  stroke: var(--ember-hot);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.sss-def[data-armed] :is(.sss-mark__fill, .sss-mark__glow) {
+  opacity: 0;
+}
+.sss-def__fig .sss-cap {
+  justify-content: center;
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+@media (max-width: 899px) {
+  .sss-def__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sss-mark {
+    width: min(72%, 340px);
+  }
+}
+
+/* ── Layer 03: craft ─────────────────────────────────────────────────────── */
+
+.sss-craft__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+.sss-craft__fig {
+  min-width: 0;
+}
+.sss-stack {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.sss-stack__guide {
+  stroke: rgb(var(--bone-rgb) / 0.2);
+  stroke-dasharray: 2 5;
+}
+.sss-plate__face {
+  fill: rgb(20 16 13 / 0.82);
+  stroke: rgb(var(--bone-rgb) / 0.46);
+  stroke-width: 1.2;
+  transition:
+    fill 0.45s,
+    stroke 0.45s;
+}
+.sss-plate__detail {
+  fill: none;
+  stroke: rgb(var(--bone-rgb) / 0.58);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition: stroke 0.45s;
+}
+.sss-plate__detail--faint {
+  stroke: rgb(var(--bone-rgb) / 0.15);
+  stroke-width: 1;
+}
+.sss-plate__solid {
+  fill: rgb(20 16 13 / 0.9);
+  transition:
+    fill 0.45s,
+    stroke 0.45s;
+}
+.sss-plate__stop {
+  fill: rgb(var(--bone-rgb) / 0.5);
+  transition: fill 0.45s;
+}
+.sss-plate__pulse {
+  fill: var(--bone);
+  opacity: 0;
+}
+.sss-plate__tap,
+.sss-plate__orb {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sss-plate__tag {
+  font: 500 10px var(--font-annot);
+  letter-spacing: 0.14em;
+  fill: var(--dust);
+  transition: fill 0.45s;
+}
+/* The plate that matches the highlighted layer lights up. */
+.sss-plate[data-active] .sss-plate__face {
+  fill: rgb(46 20 12 / 0.9);
+  stroke: var(--ember);
+}
+.sss-plate[data-active] .sss-plate__detail {
+  stroke: rgb(var(--ember-rgb) / 0.95);
+}
+.sss-plate[data-active] .sss-plate__detail--faint {
+  stroke: rgb(var(--ember-rgb) / 0.3);
+}
+.sss-plate[data-active] .sss-plate__solid {
+  fill: rgb(60 24 13 / 0.92);
+}
+.sss-plate[data-active] :is(.sss-plate__stop, .sss-plate__pulse, .sss-plate__tag) {
+  fill: var(--ember);
+}
+.sss-craft__fig .sss-cap {
+  justify-content: center;
+}
+
+.sss-layer {
+  border-top: 1px solid var(--hair);
+}
+.sss-layer:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.sss-layer__btn {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  width: 100%;
+  padding-block: clamp(22px, 2.8vw, 34px);
+  text-align: left;
+  cursor: pointer;
+}
+.sss-layer__n {
+  font: 500 0.8125rem/2.4 var(--font-annot);
+  color: var(--dust);
+  transition: color 0.3s;
+}
+.sss-layer__main {
+  display: grid;
+  gap: 10px;
+}
+.sss-layer__name {
+  font: 400 clamp(1.5rem, 2.7vw, 2.25rem) / 1.1 var(--font-display);
+  color: var(--ash);
+  transition: color 0.3s;
+}
+.sss-layer__body {
+  max-width: 28rem;
+  color: var(--ash);
+}
+.sss-layer__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 4px;
+  font: 500 0.6875rem/1 var(--font-annot);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dust);
+}
+.sss-layer__tools span {
+  padding: 6px 9px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+.sss-layer[data-active] .sss-layer__n {
+  color: var(--ember);
+}
+.sss-layer[data-active] .sss-layer__name {
+  color: var(--bone);
+}
+.sss-layer[data-active] .sss-layer__tools span {
+  border-color: rgb(var(--ember-rgb) / 0.45);
+  color: var(--ash);
+}
+
+@media (max-width: 899px) {
+  .sss-craft__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sss-stack {
+    max-width: 400px;
+  }
+}
