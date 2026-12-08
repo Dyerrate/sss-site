@@ -81,9 +81,12 @@ export class SpaceMesh {
     this.ctx = ctx
   }
 
-  /** Lay the plane out for a canvas of `width` x `height`, centred on `originY`. */
-  resize(width: number, height: number, originY: number) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  /**
+   * Lay the plane out for a canvas of `width` x `height`, centred on `originY`.
+   * `dpr` is the canvas's pixel density. The share image passes 1, since it
+   * draws the plane on the server, where there is no screen to ask.
+   */
+  resize(width: number, height: number, originY: number, dpr = Math.min(window.devicePixelRatio || 1, 2)) {
     this.width = width
     this.height = height
     this.cx = width / 2
