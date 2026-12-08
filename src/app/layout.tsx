@@ -7,8 +7,18 @@ import SiteFooter from "@/app/components/SiteFooter"
 import PageTransitionProvider from "@/app/components/PageTransitionProvider"
 
 export const metadata: Metadata = {
+  // Share previews need absolute addresses, for the image above all.
+  metadataBase: new URL("https://subspatial.studio"),
   title: "Sub Spatial Studio",
-  description: "Immersive spatial and 3D experiences by Sub Spatial Studio.",
+  description:
+    "An independent studio making apps for Apple Vision Pro and iPhone. Software built to live in your world, not just on a screen.",
+  // The image comes from app/opengraph-image.tsx. Each page's share title and
+  // description are filled in from its own, and X reuses all of it.
+  openGraph: {
+    type: "website",
+    siteName: "Sub Spatial Studio",
+    locale: "en_US",
+  },
   icons: {
     icon: [{ url: "/brand/sss-logo.svg", type: "image/svg+xml" }],
     shortcut: ["/brand/sss-logo.svg"],
